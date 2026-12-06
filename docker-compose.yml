@@ -1,0 +1,17 @@
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    # Uncomment if you need to access host machine from the container
+    #extra_hosts:
+    #  - "host.docker.internal:host-gateway"
+    networks:
+      - cloudflare-net
+
+networks:
+  cloudflare-net:
+    external: true
